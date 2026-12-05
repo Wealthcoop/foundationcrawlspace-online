@@ -33,47 +33,80 @@ TODAY_STR = date.today().isoformat()
 CITY_LOCAL_NOTES = {
     "Sacramento": {
         "zips": "95814, 95816, 95819, 95825, 95831",
-        "context": "Sacramento Valley river-basin clay soils expand during winter rain and shrink in dry heat, driving raised-floor pier settling in Land Park/East Sac and slab edge movement across Natomas and Pocket.",
+        "neighborhoods": "Land Park, East Sacramento, Midtown, Curtis Park, Natomas, Pocket, and Tahoe Park",
+        "context": "Sacramento Valley river-basin clay soils expand during winter rain and shrink in dry heat, driving raised wood pier-and-beam settling in Land Park and East Sac alongside concrete slab edge movement across Natomas and Pocket.",
+        "permit_office": "City of Sacramento Building Division (300 Richards Blvd, Sacramento, CA 95811 | 916-264-5011)",
+        "permit_url": "https://www.cityofsacramento.gov/community-development/building",
     },
     "Folsom": {
         "zips": "95630",
-        "context": "Sloped granite-to-clay lots around Historic Folsom, Broadstone, and Empire Ranch frequently see hydrostatic pressure pushing water under crawlspaces and behind retaining walls.",
+        "neighborhoods": "Historic Folsom, Broadstone, Empire Ranch, Natoma Station, Lexington Hills, and Folsom Ranch",
+        "context": "Sloped granite-to-clay lots around Historic Folsom, Broadstone, and Empire Ranch frequently see hydrostatic pressure pushing water under raised crawlspaces, behind hillside retaining walls, and beneath concrete slabs.",
+        "permit_office": "City of Folsom Building Services (50 Natoma St, Folsom, CA 95630 | 916-461-6200)",
+        "permit_url": "https://www.folsom.ca.us/business/building-permits-and-inspections",
     },
     "Roseville": {
         "zips": "95661, 95678, 95747",
-        "context": "Older slab homes near Cirby and Diamond Oaks and creek-adjacent lots in Roseville regularly need perimeter French drains and slab leveling piers as dry clay shifts.",
+        "neighborhoods": "Westpark, Fiddyment Farm, Sun City Roseville, Highland Reserve, Blue Oaks, Cirby, Diamond Oaks, and Old Town Roseville",
+        "context": "Expansive West Roseville clay in Westpark and Fiddyment Farm shifts concrete post-tension slabs between wet winters and triple-digit summers, while older raised wood crawlspace homes near Old Town Roseville, Cirby, and Diamond Oaks regularly need sill-plate leveling and perimeter French drains.",
+        "permit_office": "City of Roseville Building Division (311 Vernon St, Roseville, CA 95678 | 916-774-5332)",
+        "permit_url": "https://www.roseville.ca.us/development_services/applications_forms_handouts.php",
     },
     "El Dorado Hills": {
         "zips": "95762",
-        "context": "Steep foothill grades in Serrano, Ridgeview, and Bass Lake direct winter runoff straight toward lower crawlspace stem walls unless intercepted with deep French drains and vapor barriers.",
+        "neighborhoods": "Serrano, Ridgeview, Blackstone, Crown Valley, and Bass Lake",
+        "context": "Steep foothill grades in Serrano, Ridgeview, and Bass Lake direct winter runoff straight toward lower crawlspace stem walls and stepped slabs unless intercepted with deep French drains, retaining-wall anchors, and vapor barriers.",
+        "permit_office": "El Dorado County Building Services (2850 Fairlane Ct, Placerville, CA 95667 | 530-621-5315)",
+        "permit_url": "https://www.edcgov.us/Government/building",
     },
     "Placerville": {
         "zips": "95667",
-        "context": "Older timber-frame piers, uneven hillside bedrock, and heavy winter rainfall around Placerville trigger musty crawlspace humidity, dry rot on floor joists, and sump pump failures.",
+        "neighborhoods": "Downtown Placerville, Hangtown, Gold Hill, and Smith Flat",
+        "context": "Older timber-frame wood foundations, uneven hillside bedrock, and heavy winter rainfall around Placerville trigger musty crawlspace humidity, dry rot on floor joists, and sump pump failures.",
+        "permit_office": "City of Placerville Building Division (3101 Center St, Placerville, CA 95667 | 530-642-5240)",
+        "permit_url": "https://www.cityofplacerville.org/buildingdivision",
     },
     "Auburn": {
         "zips": "95602, 95603",
-        "context": "Sierra foothill slopes and shaded crawlspaces across Auburn often trap moisture against subfloors, making encapsulation, dehumidifiers, and downhill drainage swales critical.",
+        "neighborhoods": "Old Town Auburn, North Auburn, Christian Valley, and Bowman",
+        "context": "Sierra foothill slopes and shaded wood-framed crawlspaces across Auburn trap winter moisture against subfloors, making encapsulation, dehumidifiers, girder leveling, and downhill drainage swales critical.",
+        "permit_office": "City of Auburn Building Division (1225 Lincoln Way, Auburn, CA 95603 | 530-823-4211)",
+        "permit_url": "https://www.auburn.ca.gov/411/Building-Division",
     },
     "Citrus Heights": {
         "zips": "95610, 95621",
-        "context": "Established 1960s to 1980s subdivisions in Citrus Heights sit on flat clay soil where aging cast-iron/corrugated yard drains collapse and leave standing water near perimeter footings.",
+        "neighborhoods": "Sunrise Ranch, Birdcage Heights, Sylvan Old Auburn, and Rusch Park",
+        "context": "Established 1960s to 1980s subdivisions in Citrus Heights sit on flat clay soil where aging cast-iron and corrugated yard drains collapse and leave standing water against concrete slabs and raised perimeter footings.",
+        "permit_office": "City of Citrus Heights Building & Safety Division (6360 Fountain Square Dr, Citrus Heights, CA 95621 | 916-727-4760)",
+        "permit_url": "https://www.citrusheights.net/134/Building-Safety-Division",
     },
     "Lincoln": {
         "zips": "95648",
-        "context": "Expansive clay basins west of Highway 65 and rural acreage lots around Lincoln put seasonal lift and settlement stress on slabs, driveways, and detached shop foundations.",
+        "neighborhoods": "Twelve Bridges, Sun City Lincoln Hills, Lincoln Crossing, and Historic Downtown Lincoln",
+        "context": "Expansive clay basins west of Highway 65 in Lincoln Crossing and rural acreage lots around Twelve Bridges put seasonal lift and settlement stress on concrete slabs, driveways, and detached shop foundations.",
+        "permit_office": "City of Lincoln Building Division (600 Sixth St, Lincoln, CA 95648 | 916-434-2470)",
+        "permit_url": "https://www.lincolnca.gov/business-and-development/building-and-renovating/",
     },
     "Rocklin": {
         "zips": "95677, 95765",
-        "context": "Granite outcroppings mixed with pockets of expansive soil in Stanford Ranch and Whitney Ranch create uneven settling spots and trapped yard drainage after heavy storms.",
+        "neighborhoods": "Whitney Ranch, Stanford Ranch, Sunset West, Blue Oaks, Clover Valley, and Quarry District (Pacific St)",
+        "context": "Shallow granite outcroppings mixed with expansive clay pockets in Whitney Ranch, Stanford Ranch, and Sunset West create uneven concrete slab settling and trapped yard runoff, while older Quarry District and Pacific Street homes with raised wood crawlspaces often need beam re-shimming and moisture sealing.",
+        "permit_office": "City of Rocklin Building Services (3970 Rocklin Rd, Rocklin, CA 95677 | 916-625-5120)",
+        "permit_url": "https://www.rocklin.ca.us/building-services",
     },
     "Granite Bay": {
         "zips": "95746",
-        "context": "Larger semi-rural lots and rolling terrain near Folsom Lake often suffer subsurface spring seepage under raised crawlspaces that requires sump basins and closed vapor barriers.",
+        "neighborhoods": "Los Lagos, Treelake, Wexford, Granite Bay Vista, and Folsom Lake Estates",
+        "context": "Larger semi-rural lots and rolling terrain near Folsom Lake often suffer subsurface spring seepage under raised wood crawlspaces and stepped concrete footings that requires sump basins, French drains, and sealed vapor barriers.",
+        "permit_office": "Placer County Building Services (3091 County Center Dr, Auburn, CA 95603 | 530-745-3010)",
+        "permit_url": "https://www.placer.ca.gov/2491/Building-Services",
     },
     "Elk Grove": {
         "zips": "95624, 95757, 95758",
-        "context": "Flat Delta clay around Laguna, Sheldon, and Old Town Elk Grove slows surface water percolation, causing backyard flooding against slab edges and exterior stucco weep screeds.",
+        "neighborhoods": "Laguna West, Stonelake, East Franklin, Sheldon, and Old Town Elk Grove",
+        "context": "Flat Delta clay around Laguna West, Sheldon, and Old Town Elk Grove slows winter storm water percolation, causing backyard ponding against concrete slab edges, post-tension footings, and exterior stucco weep screeds.",
+        "permit_office": "City of Elk Grove Building Safety & Permits (8401 Laguna Palms Way, Elk Grove, CA 95758 | 916-478-2235)",
+        "permit_url": "https://www.elkgrovecity.org/departments-and-divisions/building-safety-inspection-and-permits",
     },
 }
 
@@ -720,7 +753,7 @@ COVERAGE_CHART_FIGURE = """
 def render_footer(cities: list) -> str:
     city_links = "".join(
         f'<li><a href="/directory/california/{city_slug(c)}/">{esc(c)} Contractors</a></li>'
-        for c in cities[:8]
+        for c in cities
     )
     return f"""
 <footer class="site-footer">
@@ -958,6 +991,28 @@ def enhance_ai_tables(html_str: str, fallback_title: str) -> str:
     return out
 
 
+def fit_title(text: str, limit: int = 60) -> str:
+    clean = re.sub(r"\s+", " ", str(text or "")).strip()
+    if len(clean) <= limit:
+        return clean
+    if " | " in clean:
+        left, right = clean.split(" | ", 1)
+        avail = limit - len(right) - 3
+        if avail >= 18:
+            trimmed = left[:avail].rsplit(" ", 1)[0].rstrip(" ,-&|:")
+            if trimmed:
+                return f"{trimmed} | {right}"
+    return clean[:limit].rsplit(" ", 1)[0].rstrip(" ,-&|:")
+
+
+def fit_desc(text: str, limit: int = 155) -> str:
+    clean = re.sub(r"\s+", " ", str(text or "")).strip()
+    if len(clean) <= limit:
+        return clean
+    trimmed = clean[: limit - 1].rsplit(" ", 1)[0].rstrip(" ,;:-")
+    return trimmed + "." if trimmed and not trimmed.endswith((".", "!", "?")) else trimmed
+
+
 def page_shell(
     title: str,
     desc: str,
@@ -969,45 +1024,119 @@ def page_shell(
     geo_pos: str = "38.5816;-121.4944",
     og_image: str = f"{DOMAIN}/assets/sacramento-foundation-repair-cost-cslb-benchmarks.jpg",
 ) -> str:
-    if schema_obj is None and canon_path != "/":
-        label = canon_path.strip("/").replace("-", " ").title()
-        schema_obj = {
-            "@context": "https://schema.org",
-            "@graph": [
+    title = fit_title(title, 60)
+    desc = fit_desc(desc, 155)
+    page_url = f"{DOMAIN}{canon_path}"
+    webpage_id = f"{page_url}#webpage"
+    crumb_id = f"{page_url}#breadcrumb"
+    org_id = f"{DOMAIN}/#organization"
+    site_id = f"{DOMAIN}/#website"
+
+    org_node = {
+        "@type": "Organization",
+        "@id": org_id,
+        "name": SITE_NAME,
+        "legalName": "Gold Standard Assets LLC",
+        "url": f"{DOMAIN}/",
+        "telephone": TRACKING_PHONE,
+        "logo": {
+            "@type": "ImageObject",
+            "url": f"{DOMAIN}/icon-512.png",
+            "width": 512,
+            "height": 512,
+        },
+    }
+    site_node = {
+        "@type": "WebSite",
+        "@id": site_id,
+        "url": f"{DOMAIN}/",
+        "name": SITE_NAME,
+        "inLanguage": "en-US",
+        "publisher": {"@id": org_id},
+        "potentialAction": {
+            "@type": "SearchAction",
+            "target": f"{DOMAIN}/directory/?q={{search_term_string}}",
+            "query-input": "required name=search_term_string",
+        },
+    }
+    speakable_spec = {
+        "@type": "SpeakableSpecification",
+        "cssSelector": ["h1", ".direct-answer", ".voice-answer", ".faq-answer", ".guide-article > p:first-of-type"],
+    }
+
+    graph = []
+    if schema_obj is None:
+        if canon_path != "/":
+            label = canon_path.strip("/").replace("-", " ").title()
+            graph.append(
                 {
                     "@type": "BreadcrumbList",
+                    "@id": crumb_id,
                     "itemListElement": [
                         {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{DOMAIN}/"},
-                        {"@type": "ListItem", "position": 2, "name": label, "item": f"{DOMAIN}{canon_path}"},
+                        {"@type": "ListItem", "position": 2, "name": label, "item": page_url},
                     ],
-                },
-                {
-                    "@type": "WebPage",
-                    "name": title,
-                    "url": f"{DOMAIN}{canon_path}",
-                    "speakable": {
-                        "@type": "SpeakableSpecification",
-                        "cssSelector": ["h1", ".direct-answer", ".panel p", ".guide-article p"],
-                    },
-                },
-            ],
-        }
-    elif schema_obj is not None:
-        wp_node = {
-            "@type": "WebPage",
-            "name": title,
-            "url": f"{DOMAIN}{canon_path}",
-            "speakable": {
-                "@type": "SpeakableSpecification",
-                "cssSelector": ["h1", ".direct-answer", ".panel p", ".guide-article p"],
-            },
-        }
+                }
+            )
+    else:
         if "@graph" in schema_obj and isinstance(schema_obj["@graph"], list):
-            if not any(isinstance(n, dict) and n.get("@type") == "WebPage" for n in schema_obj["@graph"]):
-                schema_obj["@graph"].append(wp_node)
+            graph.extend(schema_obj["@graph"])
         else:
             inner = {k: v for k, v in schema_obj.items() if k != "@context"}
-            schema_obj = {"@context": "https://schema.org", "@graph": [inner, wp_node]}
+            graph.append(inner)
+
+    # Deduplicate Organization / WebSite and ensure @id linking across all nodes
+    if not any(isinstance(n, dict) and n.get("@type") == "Organization" for n in graph):
+        graph.insert(0, org_node)
+    if not any(isinstance(n, dict) and n.get("@type") == "WebSite" for n in graph):
+        graph.insert(1, site_node)
+
+    has_crumb = False
+    has_webpage = False
+    for node in graph:
+        if not isinstance(node, dict):
+            continue
+        ntype = node.get("@type")
+        if ntype == "BreadcrumbList":
+            node.setdefault("@id", crumb_id)
+            has_crumb = True
+        elif ntype == "WebSite":
+            node.setdefault("@id", site_id)
+            node.setdefault("inLanguage", "en-US")
+            node.setdefault("publisher", {"@id": org_id})
+        elif ntype == "Article":
+            node["publisher"] = {"@id": org_id}
+            node["mainEntityOfPage"] = {"@id": webpage_id}
+            node.setdefault("inLanguage", "en-US")
+        elif ntype == "WebPage":
+            has_webpage = True
+            node.setdefault("@id", webpage_id)
+            node.setdefault("inLanguage", "en-US")
+            node.setdefault("datePublished", "2026-04-15")
+            node["dateModified"] = TODAY_STR
+            node.setdefault("isPartOf", {"@id": site_id})
+            node.setdefault("publisher", {"@id": org_id})
+            node["speakable"] = speakable_spec
+
+    if not has_webpage:
+        wp_node = {
+            "@type": "WebPage",
+            "@id": webpage_id,
+            "name": title,
+            "description": desc,
+            "url": page_url,
+            "inLanguage": "en-US",
+            "datePublished": "2026-04-15",
+            "dateModified": TODAY_STR,
+            "isPartOf": {"@id": site_id},
+            "publisher": {"@id": org_id},
+            "speakable": speakable_spec,
+        }
+        if has_crumb:
+            wp_node["breadcrumb"] = {"@id": crumb_id}
+        graph.append(wp_node)
+
+    schema_obj = {"@context": "https://schema.org", "@graph": graph}
 
     CHART_IMAGE_SPECS = [
         (
@@ -1038,19 +1167,17 @@ def page_shell(
                     "height": 700,
                     "representativeOfPage": True,
                     "creator": {"@type": "Person", "name": "Molly Perkins"},
-                    "copyrightHolder": {"@type": "Organization", "name": "Gold Standard Assets LLC"},
+                    "copyrightHolder": {"@id": org_id},
                 }
             )
-    if image_nodes and schema_obj and isinstance(schema_obj.get("@graph"), list):
+    if image_nodes:
         schema_obj["@graph"].extend(image_nodes)
         for node in schema_obj["@graph"]:
             if isinstance(node, dict) and node.get("@type") == "WebPage":
                 node["primaryImageOfPage"] = {"@id": image_nodes[0]["@id"]}
                 break
 
-    schema_tag = ""
-    if schema_obj:
-        schema_tag = f'<script type="application/ld+json">{json.dumps(schema_obj, ensure_ascii=False)}</script>'
+    schema_tag = f'<script type="application/ld+json">{json.dumps(schema_obj, ensure_ascii=False)}</script>'
     icbm_pos = geo_pos.replace(";", ", ")
     body_html = enhance_ai_tables(body_html, title)
     return f"""<!DOCTYPE html>
@@ -1303,8 +1430,8 @@ def build_homepage(contractors: list, cities_dict: dict, all_cities: list) -> st
 </div>
 """
     return page_shell(
-        "Foundation Repair Sacramento & Placer County | Verified Pros & 2026 Costs",
-        f"Compare {total} foundation repair, house leveling, crawlspace encapsulation, and French drain companies across Sacramento, Roseville, Folsom, and Elk Grove.",
+        "Foundation Repair Contractors Sacramento & Placer | 2026",
+        f"Compare {total} foundation repair, house leveling, crawlspace encapsulation, and French drain companies across Sacramento, Roseville, Rocklin, and Folsom.",
         "/",
         body,
         all_cities,
@@ -1320,7 +1447,7 @@ def build_directory_index(contractors: list, all_cities: list) -> str:
 <div class="wrap">
   <nav class=\"breadcrumbs\" aria-label=\"Breadcrumb\"><a href="/">Home</a> &rsaquo; Directory</nav>
   <h1>Foundation Repair &amp; Drainage Companies in Greater Sacramento</h1>
-  <p style="color: var(--muted);">Filter all {len(contractors)} regional foundation repair, house leveling, crawlspace, and French drain contractors by city or specialty.</p>
+  <p class="voice-answer" style="color: var(--muted);">Filter all {len(contractors)} regional foundation repair, house leveling, crawlspace, and French drain contractors across Sacramento, Placer, and El Dorado counties.</p>
 
   <div class="filter-bar">
     <input type="text" id="filterQuery" aria-label="Filter by company name, city, or street" placeholder="Filter by company name, city, or street..." />
@@ -1418,8 +1545,8 @@ def build_directory_index(contractors: list, all_cities: list) -> str:
 </script>
 """
     return page_shell(
-        f"Sacramento Foundation Repair Companies & Crawlspace Contractors ({len(contractors)})",
-        "Search and filter foundation repair companies, house leveling specialists, crawlspace encapsulation crews, and French drain contractors across Greater Sacramento and Placer County.",
+        f"Sacramento & Placer Foundation Contractors Directory ({len(contractors)})",
+        "Search and filter foundation repair, house leveling, crawlspace encapsulation, and French drain contractors across Sacramento, Roseville, Rocklin, and Folsom.",
         "/directory/",
         body,
         all_cities,
@@ -1439,7 +1566,45 @@ def build_city_page(city: str, county: str, list_co: list, all_cities: list) -> 
     )
     local_note = CITY_LOCAL_NOTES.get(city, {})
     local_zips = local_note.get("zips", "")
+    local_hoods = local_note.get("neighborhoods", f"{city} residential neighborhoods")
     local_context = local_note.get("context", f"Soil movement and winter storm runoff around {city} require proper grading, perimeter drainage, and stable footings.")
+    muni_office = local_note.get("permit_office") or (c_info.get("permit_label") if c_info else f"{county} Building Services")
+    muni_url = local_note.get("permit_url") or (c_info.get("permit_url") if c_info else "https://www.cslb.ca.gov/")
+
+    # Side-by-side AI-ready comparison table of every listed contractor in this city
+    compare_rows = []
+    for c in list_co:
+        c_url = f"/company/california/{cslug}/{c['slug']}/"
+        if c.get("rating") is not None and (c.get("reviews") or 0) > 0:
+            r_cell = f'{c["rating"]:.1f} / 5 ({c["reviews"]} reviews)'
+        else:
+            r_cell = "Public record (unrated)"
+        specs = ", ".join(c.get("services", [])[:3]) or "Foundation & Drainage"
+        addr = c.get("address") or f"{city}, CA"
+        compare_rows.append(
+            f'<tr><td><a href="{c_url}">{esc(c["name"])}</a></td><td>{esc(r_cell)}</td><td>{esc(specs)}</td><td>{esc(addr)}</td></tr>'
+        )
+    compare_table = f"""
+      <div class="panel" style="margin-bottom: 1.5rem;">
+        <h2 style="margin-top:0;">Compare {esc(city)}, CA Foundation Repair Contractors ({len(list_co)} Listed)</h2>
+        <div class="table-wrap">
+          <table class="info-table">
+            <caption>Side-by-Side Directory of Foundation, Crawlspace &amp; Drainage Contractors Serving {esc(city)}, CA</caption>
+            <thead>
+              <tr>
+                <th>Contractor Name</th>
+                <th>Google Rating</th>
+                <th>Listed Specialties</th>
+                <th>Location / Address</th>
+              </tr>
+            </thead>
+            <tbody>
+              {"".join(compare_rows)}
+            </tbody>
+          </table>
+        </div>
+      </div>"""
+
     silo_links = "".join(
         f'<a class="btn subtle" href="/services/{s["slug"]}/">{esc(s["name"])}</a>'
         for s in SERVICE_SILOS
@@ -1448,7 +1613,50 @@ def build_city_page(city: str, county: str, list_co: list, all_cities: list) -> 
         '<a class="btn subtle" href="/services/post-tension-slab-foundation-repair/">Post-Tension Slab Repair</a>',
         '<a class="btn subtle" href="/services/retaining-wall-repair-stabilization/">Retaining Wall Stabilization</a>',
         '<a class="btn subtle" href="/services/concrete-driveway-patio-pool-deck-leveling/">Driveway &amp; Pool Deck Leveling</a>',
+        '<a class="btn subtle" href="/services/helical-piers-vs-push-piers/">Helical vs. Push Piers</a>',
+        '<a class="btn subtle" href="/services/pier-and-beam-foundation-repair/">Wood Pier &amp; Beam Repair</a>',
     ])
+
+    # Single source of truth for live Google SERP PAA questions + 1:1 synced FAQPage JSON-LD
+    city_faqs = [
+        (
+            f"What is the average cost of foundation repair in {city}, CA?",
+            f"In {city}, CA, residential foundation repair averages $6,500 to $22,000 for steel push piers or helical piers ($1,600 to $3,000 per pier), while minor concrete crack epoxy injections, wood subfloor shimming, or perimeter French drains typically run $2,500 to $6,000.",
+        ),
+        (
+            "What type of contractor does foundation repair?",
+            f"In California, structural foundation underpinning, concrete slab stabilization, and pier-and-beam leveling require an active CSLB Class B (General Building) or Class C-8 (Concrete) license, and complex hillside or post-tension jobs also involve a licensed structural engineer.",
+        ),
+        (
+            "Can a general contractor do foundation repair?",
+            f"Yes, a California CSLB Class B General Building contractor can legally perform foundation repair, raised wood sill-plate replacement, and slab work when the project involves framing or multiple trades, though deep push-pier and helical-pier installs are usually best handled by dedicated foundation crews.",
+        ),
+        (
+            f"Do foundation repair companies in {city} give free estimates?",
+            f"Many {city} foundation and drainage contractors offer free visual repair quotes for homeowners, while escrow real-estate evaluations, laser floor-elevation surveys, and stamped structural engineering reports typically carry a $250 to $900 diagnostic fee.",
+        ),
+        (
+            "What is the most expensive foundation repair?",
+            f"Full-perimeter steel underpinning (12 to 20+ push piers or helical piers), deep retaining-wall tieback anchors, and major post-tension slab cable stabilization are the highest-cost foundation repairs, commonly ranging from $18,000 to $45,000+ depending on pier depth and engineering permits.",
+        ),
+        (
+            "Will homeowners insurance cover foundation repair?",
+            "Standard California homeowners insurance excludes soil settling, expansive clay swelling, tree-root heave, and normal aging. Coverage usually applies only when a sudden accidental plumbing break directly washes out supporting soil beneath the slab or footings.",
+        ),
+        (
+            "Can you live in a house while foundation repair is done?",
+            f"Yes, most {city} homeowners remain inside the house during foundation work because crews dig exterior pier access holes or work beneath raised crawlspaces over 2 to 5 days with only brief utility interruptions.",
+        ),
+        (
+            "How much should it cost to encapsulate a crawl space?",
+            f"Full 20-mil vapor barrier crawlspace encapsulation, rim-joist air sealing, and commercial dehumidifier setup in {city} generally ranges from $4,500 to $12,500 depending on clearance height and square footage.",
+        ),
+    ]
+
+    faq_html_blocks = "".join(
+        f'<h3>{esc(q)}</h3>\n        <p class="direct-answer faq-answer">{esc(a)}</p>\n        '
+        for q, a in city_faqs
+    )
 
     crumb_items = [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{DOMAIN}/"},
@@ -1459,6 +1667,29 @@ def build_city_page(city: str, county: str, list_co: list, all_cities: list) -> 
         crumb_items.append({"@type": "ListItem", "position": 4, "name": f"{city}, CA", "item": f"{DOMAIN}{canon}"})
     else:
         crumb_items.append({"@type": "ListItem", "position": 3, "name": f"{city}, CA", "item": f"{DOMAIN}{canon}"})
+
+    item_list_elements = []
+    for idx, c in enumerate(list_co, start=1):
+        biz_item = {
+            "@type": "HomeAndConstructionBusiness",
+            "name": c["name"],
+            "url": f"{DOMAIN}/company/california/{cslug}/{c['slug']}/",
+            "telephone": c.get("phone") or TRACKING_PHONE,
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": c.get("address", ""),
+                "addressLocality": city,
+                "addressRegion": "CA",
+                "addressCountry": "US",
+            },
+        }
+        if c.get("rating") is not None and (c.get("reviews") or 0) > 0:
+            biz_item["aggregateRating"] = {
+                "@type": "AggregateRating",
+                "ratingValue": round(float(c["rating"]), 1),
+                "reviewCount": int(c["reviews"]),
+            }
+        item_list_elements.append({"@type": "ListItem", "position": idx, "item": biz_item})
 
     schema = {
         "@context": "https://schema.org",
@@ -1471,81 +1702,38 @@ def build_city_page(city: str, county: str, list_co: list, all_cities: list) -> 
                 "@type": "ItemList",
                 "name": f"Foundation Repair Contractors in {city}, CA",
                 "numberOfItems": len(list_co),
-                "itemListElement": [
-                    {
-                        "@type": "ListItem",
-                        "position": idx,
-                        "name": c["name"],
-                        "url": f"{DOMAIN}/company/california/{cslug}/{c['slug']}/",
-                    }
-                    for idx, c in enumerate(list_co, start=1)
-                ],
+                "itemListElement": item_list_elements,
             },
             {
                 "@type": "FAQPage",
                 "mainEntity": [
                     {
                         "@type": "Question",
-                        "name": "What is the average price for foundation repair?",
-                        "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": f"In {city}, CA, residential foundation repair averages $6,500 to $22,000 for steel push piers or helical piers ($1,600 to $3,000 per pier), while crack injections, shimming, and perimeter drainage usually run $2,500 to $6,000.",
-                        },
-                    },
-                    {
-                        "@type": "Question",
-                        "name": "Can you fix a foundation without lifting the house?",
-                        "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": f"Yes, {city} foundation contractors routinely stabilize settled footings in place with steel piers, epoxy injections, or French drain moisture control without raising the home back up.",
-                        },
-                    },
-                    {
-                        "@type": "Question",
-                        "name": "Will insurance pay for foundation repair?",
-                        "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": "Standard California homeowner policies exclude soil settling, expansive clay movement, and normal foundation wear. Coverage usually applies only when sudden plumbing pipe breaks directly undermine the slab or footings.",
-                        },
-                    },
-                    {
-                        "@type": "Question",
-                        "name": "Can you live in a house while foundation repair is done?",
-                        "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": f"Yes, most {city} homeowners remain at home during repair because crews work outside exterior footings or under crawlspaces over 2 to 5 days.",
-                        },
-                    },
-                    {
-                        "@type": "Question",
-                        "name": "How much should it cost to encapsulate a crawl space?",
-                        "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": f"Full 20-mil vapor barrier crawlspace encapsulation, rim joist sealing, and dehumidifier setup in {city} generally ranges from $4,500 to $12,500 depending on access height and square footage.",
-                        },
-                    },
+                        "name": q,
+                        "acceptedAnswer": {"@type": "Answer", "text": a},
+                    }
+                    for q, a in city_faqs
                 ],
             },
         ],
     }
 
     county_crumb = f' &rsaquo; <a href="/directory/california/{county_slug}/">{esc(county)}</a>' if county_slug else ""
-    permit_block = ""
-    if c_info:
-        permit_block = f"""
+    permit_block = f"""
       <div class="panel" style="margin-top: 1.5rem;">
-        <h2 style="margin-top:0;">Local Soil Profile, Building Eras &amp; Permits in {esc(city)}, CA</h2>
+        <h2 style="margin-top:0;">Local Soil Profile, Concrete &amp; Wood Foundations, and Permits in {esc(city)}, CA</h2>
+        <p><strong>Neighborhoods &amp; ZIP Codes Covered:</strong> {esc(local_hoods)}{f" (ZIPs {esc(local_zips)})" if local_zips else ""}.</p>
         <p><strong>Soil Movement Profile:</strong> {esc(local_context)}</p>
-        <p><strong>Common Area Housing Foundations:</strong> {esc(c_info["era"])}</p>
-        <p style="margin-bottom:0;"><strong>Building Permits &amp; Curb Drainage:</strong> {esc(c_info["drainage_rule"])} Confirm structural permit triggers via <a href="{c_info["permit_url"]}" target="_blank" rel="noopener noreferrer">{esc(c_info["permit_label"])}</a>.</p>
+        <p><strong>Residential Concrete Slab vs. Raised Wood Foundations:</strong> Local {esc(city)} specialists handle both <strong>concrete foundation repair</strong> (post-tension slab cable stabilization, steel push piers, helical piers, epoxy crack sealing, and polyurethane slab lifting) and <strong>raised wood / pier-and-beam foundation repair</strong> (rotten floor joists, sill-plate leveling, adjustable crawlspace jacks, and 20-mil vapor barrier encapsulation).</p>
+        <p style="margin-bottom:0;"><strong>Building Permits &amp; License Verification:</strong> {esc(c_info["drainage_rule"]) if c_info else "Structural piering and major foundation alterations generally require city permits."} Check local permit filings through <a href="{muni_url}" target="_blank" rel="noopener noreferrer">{esc(muni_office)}</a> and verify every contractor's active California license on the <a href="https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/CheckLicense.aspx" target="_blank" rel="noopener noreferrer">CSLB License Lookup Portal</a>.</p>
       </div>"""
 
     body = f"""
 <div class="wrap">
   <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/directory/">Directory</a>{county_crumb} &rsaquo; {esc(city)}, CA</nav>
   <h1>Foundation Repair Contractors in {esc(city)}, CA</h1>
-  <p style="font-size:1.05rem; color: var(--muted);">
-    Comparing {len(list_co)} local foundation repair, house leveling, crawlspace encapsulation, and French drain companies serving {esc(city)} ({esc(county)}{f", ZIP codes {esc(local_zips)}" if local_zips else ""}).
+  <p class="voice-answer" style="font-size:1.05rem; color: var(--muted);">
+    Compare {len(list_co)} residential concrete slab, raised wood pier-and-beam, house leveling, crawlspace encapsulation, and French drain contractors serving {esc(city)} ({esc(county)}{f", ZIP codes {esc(local_zips)}" if local_zips else ""}).
   </p>
   <p style="margin-top:0.25rem;" class="direct-answer">
     {esc(local_context)}
@@ -1553,6 +1741,8 @@ def build_city_page(city: str, county: str, list_co: list, all_cities: list) -> 
 
   <div class="two-col">
     <div>
+      {compare_table}
+
       <div class="biz-card open-slot" style="margin-bottom: 1.5rem;">
         <div class="biz-top"><span class="badge gold">#1 {esc(city)} Spotlight Open</span><span>Exclusive City Placement</span></div>
         <div class="biz-name">Own the Top Contractor Position in {esc(city)}, CA</div>
@@ -1572,16 +1762,7 @@ def build_city_page(city: str, county: str, list_co: list, all_cities: list) -> 
 
       <div class="panel" style="margin-top: 1.75rem;">
         <h2 style="margin-top:0;">{esc(city)}, CA Foundation Repair Cost &amp; Homeowner FAQs</h2>
-        <h3>What is the average price for foundation repair?</h3>
-        <p class="direct-answer">In {esc(city)}, CA, residential foundation repair averages $6,500 to $22,000 for steel push piers or helical piers ($1,600 to $3,000 per pier), while crack injections, crawlspace shimming, and perimeter French drains usually run $2,500 to $6,000.</p>
-        <h3>Can you fix a foundation without lifting the house?</h3>
-        <p class="direct-answer">Yes, {esc(city)} foundation contractors routinely stabilize settled footings in place with steel piers, epoxy crack injections, or drainage control without raising the home back up.</p>
-        <h3>Will insurance pay for foundation repair?</h3>
-        <p class="direct-answer">Standard homeowner insurance excludes soil settling, expansive clay movement, and normal foundation wear. Coverage usually applies only when sudden plumbing pipe breaks directly undermine the slab or footings.</p>
-        <h3>Can you live in a house while foundation repair is done?</h3>
-        <p class="direct-answer">Yes, most {esc(city)} homeowners remain inside the house during repair because crews work outside along exterior footings or underneath crawlspaces over 2 to 5 days.</p>
-        <h3>How much should it cost to encapsulate a crawl space?</h3>
-        <p class="direct-answer">Full 20-mil vapor barrier crawlspace encapsulation, rim joist sealing, and dehumidifier setup in {esc(city)} generally ranges from $4,500 to $12,500 depending on access height and square footage. Always confirm an active California contractor license on the <a href="https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/CheckLicense.aspx" target="_blank" rel="noopener noreferrer">CSLB lookup portal</a> before signing.</p>
+        {faq_html_blocks}
       </div>
       {AUTHORITY_BENCHMARK_TABLE}
     </div>
@@ -1600,9 +1781,14 @@ def build_city_page(city: str, county: str, list_co: list, all_cities: list) -> 
   </div>
 </div>
 """
+    city_title = (
+        f"Foundation Repair Contractors {city}, CA | 2026 Directory"
+        if len(city) <= 9
+        else f"Foundation Repair Contractors {city}, CA | 2026"
+    )
     return page_shell(
-        f"Foundation Repair {city}, CA: Licensed Contractors & 2026 Costs",
-        f"Compare {len(list_co)} foundation repair, house leveling, crawlspace waterproofing, and French drain contractors serving {city}, {county}, CA.",
+        city_title,
+        f"Compare {len(list_co)} concrete slab, raised wood foundation, house leveling, crawlspace, and French drain contractors serving {city}, CA.",
         canon,
         body,
         all_cities,
@@ -1731,7 +1917,7 @@ def build_county_page(county: str, cities_dict: dict, all_cities: list) -> str:
 </div>
 """
     return page_shell(
-        f"{county} Foundation Repair, Leveling & Drainage Contractors",
+        f"{county} Foundation Repair Contractors | 2026",
         f"Compare {len(list_co)} foundation repair, crawlspace encapsulation, and French drain specialists across {len(county_cities)} {county}, CA cities.",
         canon,
         body,
@@ -1760,6 +1946,36 @@ def build_company_page(c: dict, cities_dict: dict, all_cities: list) -> str:
         for s in SERVICE_SILOS
     )
 
+    lat = c.get("latitude")
+    lng = c.get("longitude")
+    company_geo_pos = f"{lat};{lng}" if lat is not None and lng is not None else CITY_GEO_COORDS.get(c["city"], "38.5816;-121.4944")
+
+    biz_schema = {
+        "@type": "HomeAndConstructionBusiness",
+        "name": c["name"],
+        "url": f"{DOMAIN}{canon}",
+        "telephone": c.get("phone") or TRACKING_PHONE,
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": c.get("address", ""),
+            "addressLocality": c["city"],
+            "addressRegion": "CA",
+            "addressCountry": "US",
+        },
+    }
+    if lat is not None and lng is not None:
+        biz_schema["geo"] = {
+            "@type": "GeoCoordinates",
+            "latitude": lat,
+            "longitude": lng,
+        }
+    if c.get("rating") is not None and (c.get("reviews") or 0) > 0:
+        biz_schema["aggregateRating"] = {
+            "@type": "AggregateRating",
+            "ratingValue": round(float(c["rating"]), 1),
+            "reviewCount": int(c["reviews"]),
+        }
+
     schema = {
         "@context": "https://schema.org",
         "@graph": [
@@ -1772,19 +1988,7 @@ def build_company_page(c: dict, cities_dict: dict, all_cities: list) -> str:
                     {"@type": "ListItem", "position": 4, "name": c["name"], "item": f"{DOMAIN}{canon}"},
                 ],
             },
-            {
-                "@type": "HomeAndConstructionBusiness",
-                "name": c["name"],
-                "url": f"{DOMAIN}{canon}",
-                "telephone": c.get("phone") or TRACKING_PHONE,
-                "address": {
-                    "@type": "PostalAddress",
-                    "streetAddress": c.get("address", ""),
-                    "addressLocality": c["city"],
-                    "addressRegion": "CA",
-                    "addressCountry": "US",
-                },
-            },
+            biz_schema,
         ],
     }
 
@@ -1814,7 +2018,7 @@ def build_company_page(c: dict, cities_dict: dict, all_cities: list) -> str:
     <a href="/">Home</a> &rsaquo; <a href="/directory/">Directory</a> &rsaquo; <a href="/directory/california/{cslug}/">{esc(c["city"])}, CA</a> &rsaquo; {esc(c["name"])}
   </nav>
   <h1>{esc(c["name"])}</h1>
-  <p style="color:var(--muted); margin-top:0;">{esc(c.get("category", "Contractor"))} serving {esc(c["city"])} &amp; {esc(c["county"])}</p>
+  <p class="voice-answer" style="color:var(--muted); margin-top:0;">{esc(c.get("category", "Contractor"))} serving {esc(c["city"])} &amp; {esc(c["county"])}, CA ({esc(rating_row)}).</p>
 
   <div class="two-col">
     <div>
@@ -1856,12 +2060,14 @@ def build_company_page(c: dict, cities_dict: dict, all_cities: list) -> str:
 </div>
 """
     return page_shell(
-        f"{c['name']} | {c['city']}, CA Foundation & Crawlspace",
+        f"{c['name']} | {c['city']}, CA Foundation Repair",
         f"{c['name']} in {c['city']}, CA. View listed services, address, phone, and request a local foundation, crawlspace, or drainage estimate.",
         canon,
         body,
         all_cities,
         schema,
+        geo_place=f"{c['city']}, CA",
+        geo_pos=company_geo_pos,
     )
 
 
@@ -2083,7 +2289,7 @@ def build_static_pages(all_cities: list) -> dict:
 <div class="wrap" style="max-width: 780px; margin: 2.25rem auto 4rem;">
   <nav class=\"breadcrumbs\" aria-label=\"Breadcrumb\"><a href="/">Home</a> &rsaquo; Request Quotes</nav>
   <h1>Request Foundation Repair or Drainage Quotes in Sacramento</h1>
-  <p style="color: var(--muted);">
+  <p class="voice-answer" style="color: var(--muted);">
     Tell us what your home or crawlspace needs below, or call our dispatch desk at <a href="tel:{TRACKING_TEL}"><strong>{TRACKING_PHONE}</strong></a>. Submitting a request here is free; individual contractors confirm upfront if a diagnostic or real-estate escrow inspection fee applies.
   </p>
   {render_quote_form(heading="Homeowner Project Details")}
@@ -2098,7 +2304,7 @@ def build_static_pages(all_cities: list) -> dict:
 <div class="wrap" style="max-width: 740px; margin: 2.25rem auto 4rem;">
   <nav class=\"breadcrumbs\" aria-label=\"Breadcrumb\"><a href="/">Home</a> &rsaquo; Claim Profile</nav>
   <h1>Claim Your Free Contractor Profile</h1>
-  <p style="color: var(--muted);">
+  <p class="voice-answer" style="color: var(--muted);">
     Own or manage a foundation repair, crawlspace waterproofing, or drainage company in Greater Sacramento? Verify your profile below to update your phone number, add your CSLB license, and opt into direct homeowner quote alerts.
   </p>
   <div class="panel claim-box">
@@ -2179,7 +2385,7 @@ def build_static_pages(all_cities: list) -> dict:
     <strong>Subscription Active.</strong> Thank you! Send your company name, target city, CSLB number, and dispatch phone below (or call <a href="tel:{TRACKING_TEL}">{TRACKING_PHONE}</a>) so we pin your Featured Sponsor card live right away.
   </div>
   <h1>Get Featured &amp; Capture Exclusive Local Inspection Leads</h1>
-  <p style="color: var(--muted); max-width: 72ch;">
+  <p class="voice-answer" style="color: var(--muted); max-width: 72ch;">
     Put your company at the very top of your city pages on foundationcrawlspace.online, or lock exclusive homeowner inspection leads in your service radius. Cancel anytime, month-to-month.
   </p>
 
@@ -2282,7 +2488,7 @@ def build_static_pages(all_cities: list) -> dict:
 <div class="wrap" style="max-width: 800px; margin: 2.25rem auto 4rem;">
   <nav class=\"breadcrumbs\" aria-label=\"Breadcrumb\"><a href="/">Home</a> &rsaquo; About</nav>
   <h1>About {SITE_NAME}</h1>
-  <p>
+  <p class="voice-answer">
     <strong>foundationcrawlspace.online</strong> is an independent regional directory covering residential and light commercial foundation repair, house leveling, crawlspace encapsulation, vapor barriers, French drains, and sump pump drainage across Greater Sacramento, Placer County, and El Dorado County.
   </p>
   <p>
@@ -2308,7 +2514,7 @@ def build_static_pages(all_cities: list) -> dict:
 <div class="wrap" style="max-width: 760px; margin: 2.25rem auto 4rem;">
   <nav class=\"breadcrumbs\" aria-label=\"Breadcrumb\"><a href="/">Home</a> &rsaquo; Contact</nav>
   <h1>Contact Directory Desk</h1>
-  <p>Call or text <a href="tel:{TRACKING_TEL}"><strong>{TRACKING_PHONE}</strong></a>, email <a href="mailto:goldstandardaiagency@gmail.com">goldstandardaiagency@gmail.com</a>, or send a note below.</p>
+  <p class="voice-answer">Call or text <a href="tel:{TRACKING_TEL}"><strong>{TRACKING_PHONE}</strong></a>, email <a href="mailto:goldstandardaiagency@gmail.com">goldstandardaiagency@gmail.com</a>, or send a note below.</p>
   {render_quote_form(heading="Send a Message or Listing Update")}
   {AUTHORITY_BENCHMARK_TABLE}
 </div>
@@ -2325,7 +2531,7 @@ def build_static_pages(all_cities: list) -> dict:
 <div class="wrap" style="max-width: 800px; margin: 2.25rem auto 4rem;">
   <nav class=\"breadcrumbs\" aria-label=\"Breadcrumb\"><a href="/">Home</a> &rsaquo; Privacy Policy</nav>
   <h1>Privacy Policy</h1>
-  <p>
+  <p class="voice-answer">
     When you submit an estimate request, inspection inquiry, or contractor profile claim on <strong>foundationcrawlspace.online</strong>, we use your contact information strictly to follow up on your request or connect you with participating foundation, crawlspace, or drainage contractors in your service area.
   </p>
   <p>
