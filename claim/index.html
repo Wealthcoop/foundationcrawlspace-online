@@ -462,44 +462,44 @@ a:hover { text-decoration: underline; }
   </p>
   <div class="panel claim-box">
     <h2 style="margin-top:0;">Contractor Verification Form</h2>
-    <form class="lead-form" data-lead-form="1" data-lead-type="claim">
+    <form class="lead-form" data-lead-form="1" data-lead-type="claim" aria-label="Contractor Verification Form">
       <div class="hp-trap" aria-hidden="true">
-        <label>Website</label>
-        <input type="text" name="website_url" tabindex="-1" autocomplete="off" />
+        <label for="claimWebsite">Website</label>
+        <input type="text" id="claimWebsite" name="website_url" tabindex="-1" autocomplete="off" />
       </div>
       <div class="form-row-2">
         <div>
-          <label>Company Name *</label>
+          <label for="claimCompany">Company Name *</label>
           <input type="text" id="claimCompany" name="company" required placeholder="Exact Business Name" />
         </div>
         <div>
-          <label>Owner / Manager Name *</label>
-          <input type="text" name="name" required placeholder="First &amp; Last Name" />
+          <label for="claimName">Owner / Manager Name *</label>
+          <input type="text" id="claimName" name="name" required placeholder="First &amp; Last Name" />
         </div>
       </div>
       <div class="form-row-2">
         <div>
-          <label>Direct Mobile / Dispatch Phone *</label>
-          <input type="tel" name="phone" required placeholder="(916) 555-0192" />
+          <label for="claimPhone">Direct Mobile / Dispatch Phone *</label>
+          <input type="tel" id="claimPhone" name="phone" required placeholder="(916) 555-0192" />
         </div>
         <div>
-          <label>Work Email *</label>
-          <input type="email" name="email" required placeholder="owner@company.com" />
+          <label for="claimEmail">Work Email *</label>
+          <input type="email" id="claimEmail" name="email" required placeholder="owner@company.com" />
         </div>
       </div>
       <div class="form-row-2">
         <div>
-          <label>Primary City *</label>
+          <label for="claimCity">Primary City *</label>
           <input type="text" id="claimCity" name="city" required placeholder="e.g. Folsom, Roseville, Sacramento" />
         </div>
         <div>
-          <label>California CSLB License # (Optional)</label>
-          <input type="text" name="license" placeholder="e.g. 1045231" />
+          <label for="claimLicense">California CSLB License # (Optional)</label>
+          <input type="text" id="claimLicense" name="license" placeholder="e.g. 1045231" />
         </div>
       </div>
       <div>
-        <label>Notes / Services to Highlight</label>
-        <textarea name="notes" rows="2" placeholder="Foundation piers, crawlspace vapor barrier, French drains, sump pumps..."></textarea>
+        <label for="claimNotes">Notes / Services to Highlight</label>
+        <textarea id="claimNotes" name="notes" rows="2" placeholder="Foundation piers, crawlspace vapor barrier, French drains, sump pumps..."></textarea>
       </div>
       <button type="submit" class="btn action" style="padding: 0.85rem; font-size: 1rem;">Submit Verification Request</button>
     </form>

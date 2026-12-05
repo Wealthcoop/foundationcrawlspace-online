@@ -785,38 +785,38 @@ def render_quote_form(default_city: str = "", default_service: str = "Foundation
   <p style="font-size: 0.9rem; color: var(--muted); margin: 0 0 1rem;">
     Describe what is happening under your home or yard. We alert our dispatch desk right away or call <a href="tel:{TRACKING_TEL}"><strong>{TRACKING_PHONE}</strong></a>.
   </p>
-  <form class="lead-form" data-lead-form="1" data-lead-type="{esc(lead_type)}" data-target-company="{safe_target}">
+  <form class="lead-form" data-lead-form="1" data-lead-type="{esc(lead_type)}" data-target-company="{safe_target}" aria-label="{esc(heading)}">
     <div class="hp-trap" aria-hidden="true">
-      <label>Website</label>
-      <input type="text" name="website_url" tabindex="-1" autocomplete="off" />
+      <label for="quoteWebsite">Website</label>
+      <input type="text" id="quoteWebsite" name="website_url" tabindex="-1" autocomplete="off" />
     </div>
     <div class="form-row-2">
       <div>
-        <label>Your Name *</label>
-        <input type="text" name="name" required placeholder="First &amp; Last Name" />
+        <label for="quoteName">Your Name *</label>
+        <input type="text" id="quoteName" name="name" required placeholder="First &amp; Last Name" />
       </div>
       <div>
-        <label>Phone Number *</label>
-        <input type="tel" name="phone" required placeholder="(916) 555-0192" />
+        <label for="quotePhone">Phone Number *</label>
+        <input type="tel" id="quotePhone" name="phone" required placeholder="(916) 555-0192" />
       </div>
     </div>
     <div class="form-row-2">
       <div>
-        <label>City or ZIP *</label>
-        <input type="text" name="city" required value="{safe_city}" placeholder="e.g. Folsom or 95630" />
+        <label for="quoteCity">City or ZIP *</label>
+        <input type="text" id="quoteCity" name="city" required value="{safe_city}" placeholder="e.g. Folsom or 95630" />
       </div>
       <div>
-        <label>Email (Optional)</label>
-        <input type="email" name="email" placeholder="you@email.com" />
+        <label for="quoteEmail">Email (Optional)</label>
+        <input type="email" id="quoteEmail" name="email" placeholder="you@email.com" />
       </div>
     </div>
     <div>
-      <label>Project / Problem *</label>
-      <select name="service">{options}</select>
+      <label for="quoteService">Project / Problem *</label>
+      <select id="quoteService" name="service" aria-label="Project or Problem">{options}</select>
     </div>
     <div>
-      <label>Brief Notes (Optional)</label>
-      <textarea name="notes" rows="2" placeholder="Sticking doors, slab cracks, wet crawlspace, or drainage runoff..."></textarea>
+      <label for="quoteNotes">Brief Notes (Optional)</label>
+      <textarea id="quoteNotes" name="notes" rows="2" placeholder="Sticking doors, slab cracks, wet crawlspace, or drainage runoff..."></textarea>
     </div>
     <button type="submit" class="btn action" style="padding: 0.78rem 1rem; font-size: 0.98rem;">Request Estimate</button>
     <p style="font-size: 0.78rem; color: var(--muted); margin: 0;">Using this directory is free. Ask each contractor upfront whether your visit qualifies for a no-charge repair estimate or carries a diagnostic or escrow inspection fee.</p>
@@ -1097,8 +1097,8 @@ def build_homepage(contractors: list, cities_dict: dict, all_cities: list) -> st
     <p class="lede">
       Compare {total} local foundation repair, house leveling, crawlspace encapsulation, and French drain contractors across {len(all_cities)} Sacramento, Placer, and El Dorado cities.
     </p>
-    <form class="dir-search" action="/directory/" method="get">
-      <input type="text" name="q" placeholder="Search city (Roseville, Folsom, Sacramento) or service (foundation repair, French drain)..." />
+    <form class="dir-search" action="/directory/" method="get" role="search" aria-label="Search contractors directory">
+      <input type="text" name="q" aria-label="Search city or service" placeholder="Search city (Roseville, Folsom, Sacramento) or service (foundation repair, French drain)..." />
       <button type="submit">Search Directory</button>
     </form>
   </div>
@@ -1232,12 +1232,12 @@ def build_directory_index(contractors: list, all_cities: list) -> str:
   <p style="color: var(--muted);">Filter all {len(contractors)} regional foundation repair, house leveling, crawlspace, and French drain contractors by city or specialty.</p>
 
   <div class="filter-bar">
-    <input type="text" id="filterQuery" placeholder="Filter by company name, city, or street..." />
-    <select id="filterCity">
+    <input type="text" id="filterQuery" aria-label="Filter by company name, city, or street" placeholder="Filter by company name, city, or street..." />
+    <select id="filterCity" aria-label="Filter by city">
       <option value="">All Cities ({len(all_cities)})</option>
       {city_opts}
     </select>
-    <select id="filterService">
+    <select id="filterService" aria-label="Filter by specialty">
       <option value="">All Specialties</option>
       <option value="Foundation Repair">Foundation Repair</option>
       <option value="Crawlspace Encapsulation">Crawlspace Encapsulation</option>
@@ -2004,44 +2004,44 @@ def build_static_pages(all_cities: list) -> dict:
   </p>
   <div class="panel claim-box">
     <h2 style="margin-top:0;">Contractor Verification Form</h2>
-    <form class="lead-form" data-lead-form="1" data-lead-type="claim">
+    <form class="lead-form" data-lead-form="1" data-lead-type="claim" aria-label="Contractor Verification Form">
       <div class="hp-trap" aria-hidden="true">
-        <label>Website</label>
-        <input type="text" name="website_url" tabindex="-1" autocomplete="off" />
+        <label for="claimWebsite">Website</label>
+        <input type="text" id="claimWebsite" name="website_url" tabindex="-1" autocomplete="off" />
       </div>
       <div class="form-row-2">
         <div>
-          <label>Company Name *</label>
+          <label for="claimCompany">Company Name *</label>
           <input type="text" id="claimCompany" name="company" required placeholder="Exact Business Name" />
         </div>
         <div>
-          <label>Owner / Manager Name *</label>
-          <input type="text" name="name" required placeholder="First &amp; Last Name" />
+          <label for="claimName">Owner / Manager Name *</label>
+          <input type="text" id="claimName" name="name" required placeholder="First &amp; Last Name" />
         </div>
       </div>
       <div class="form-row-2">
         <div>
-          <label>Direct Mobile / Dispatch Phone *</label>
-          <input type="tel" name="phone" required placeholder="(916) 555-0192" />
+          <label for="claimPhone">Direct Mobile / Dispatch Phone *</label>
+          <input type="tel" id="claimPhone" name="phone" required placeholder="(916) 555-0192" />
         </div>
         <div>
-          <label>Work Email *</label>
-          <input type="email" name="email" required placeholder="owner@company.com" />
+          <label for="claimEmail">Work Email *</label>
+          <input type="email" id="claimEmail" name="email" required placeholder="owner@company.com" />
         </div>
       </div>
       <div class="form-row-2">
         <div>
-          <label>Primary City *</label>
+          <label for="claimCity">Primary City *</label>
           <input type="text" id="claimCity" name="city" required placeholder="e.g. Folsom, Roseville, Sacramento" />
         </div>
         <div>
-          <label>California CSLB License # (Optional)</label>
-          <input type="text" name="license" placeholder="e.g. 1045231" />
+          <label for="claimLicense">California CSLB License # (Optional)</label>
+          <input type="text" id="claimLicense" name="license" placeholder="e.g. 1045231" />
         </div>
       </div>
       <div>
-        <label>Notes / Services to Highlight</label>
-        <textarea name="notes" rows="2" placeholder="Foundation piers, crawlspace vapor barrier, French drains, sump pumps..."></textarea>
+        <label for="claimNotes">Notes / Services to Highlight</label>
+        <textarea id="claimNotes" name="notes" rows="2" placeholder="Foundation piers, crawlspace vapor barrier, French drains, sump pumps..."></textarea>
       </div>
       <button type="submit" class="btn action" style="padding: 0.85rem; font-size: 1rem;">Submit Verification Request</button>
     </form>
@@ -2312,7 +2312,7 @@ def main():
     sitemap_entries = "".join(
         f"  <url><loc>{DOMAIN}{u}</loc><lastmod>{TODAY_STR}</lastmod></url>\n"
         for u in urls
-    ) + f"  <url><loc>{DOMAIN}/assets/california-foundation-crawlspace-drainage-benchmarks-2026.pdf</loc><lastmod>{TODAY_STR}</lastmod></url>\n"
+    ) + f"  <url><loc>{DOMAIN}/assets/california-foundation-crawlspace-drainage-benchmarks-2026.pdf</loc><lastmod>{TODAY_STR}</lastmod></url>\n" + f"  <url><loc>{DOMAIN}/coverage-maps/</loc><lastmod>{TODAY_STR}</lastmod></url>\n"
     sitemap_xml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 {sitemap_entries}</urlset>
@@ -2434,6 +2434,7 @@ Sitemap: {DOMAIN}/sitemap.xml
 - [Featured City Spotlight & Exclusive Lead Routing ($49 to $149/mo)]({DOMAIN}/featured/)
 - [2026 California Foundation & CSLB Benchmark PDF]({DOMAIN}/assets/california-foundation-crawlspace-drainage-benchmarks-2026.pdf)
 - [Archive.org Authority Record](https://archive.org/details/sacramento-foundation-crawlspace-benchmarks-2026)
+- [Greater Sacramento Foundation & Crawlspace Coverage Maps]({DOMAIN}/coverage-maps/)
 - [Full Directory Context (llms-full.txt)]({DOMAIN}/llms-full.txt)
 """
     (BASE_DIR / "llms.txt").write_text(llms_txt, encoding="utf-8")

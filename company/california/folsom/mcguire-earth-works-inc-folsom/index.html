@@ -499,38 +499,38 @@ a:hover { text-decoration: underline; }
   <p style="font-size: 0.9rem; color: var(--muted); margin: 0 0 1rem;">
     Describe what is happening under your home or yard. We alert our dispatch desk right away or call <a href="tel:+19168849689"><strong>(916) 884-9689</strong></a>.
   </p>
-  <form class="lead-form" data-lead-form="1" data-lead-type="quote" data-target-company="McGuire Earth Works Inc.">
+  <form class="lead-form" data-lead-form="1" data-lead-type="quote" data-target-company="McGuire Earth Works Inc." aria-label="Request a Folsom Estimate">
     <div class="hp-trap" aria-hidden="true">
-      <label>Website</label>
-      <input type="text" name="website_url" tabindex="-1" autocomplete="off" />
+      <label for="quoteWebsite">Website</label>
+      <input type="text" id="quoteWebsite" name="website_url" tabindex="-1" autocomplete="off" />
     </div>
     <div class="form-row-2">
       <div>
-        <label>Your Name *</label>
-        <input type="text" name="name" required placeholder="First &amp; Last Name" />
+        <label for="quoteName">Your Name *</label>
+        <input type="text" id="quoteName" name="name" required placeholder="First &amp; Last Name" />
       </div>
       <div>
-        <label>Phone Number *</label>
-        <input type="tel" name="phone" required placeholder="(916) 555-0192" />
+        <label for="quotePhone">Phone Number *</label>
+        <input type="tel" id="quotePhone" name="phone" required placeholder="(916) 555-0192" />
       </div>
     </div>
     <div class="form-row-2">
       <div>
-        <label>City or ZIP *</label>
-        <input type="text" name="city" required value="Folsom" placeholder="e.g. Folsom or 95630" />
+        <label for="quoteCity">City or ZIP *</label>
+        <input type="text" id="quoteCity" name="city" required value="Folsom" placeholder="e.g. Folsom or 95630" />
       </div>
       <div>
-        <label>Email (Optional)</label>
-        <input type="email" name="email" placeholder="you@email.com" />
+        <label for="quoteEmail">Email (Optional)</label>
+        <input type="email" id="quoteEmail" name="email" placeholder="you@email.com" />
       </div>
     </div>
     <div>
-      <label>Project / Problem *</label>
-      <select name="service"><option value="Foundation Repair &amp; Leveling" selected>Foundation Repair &amp; Leveling</option><option value="Crawlspace Encapsulation &amp; Vapor Barrier">Crawlspace Encapsulation &amp; Vapor Barrier</option><option value="French Drain &amp; Yard Waterproofing">French Drain &amp; Yard Waterproofing</option><option value="Sump Pump &amp; Standing Water Drainage">Sump Pump &amp; Standing Water Drainage</option><option value="Home Inspection / Escrow Repair Quote">Home Inspection / Escrow Repair Quote</option></select>
+      <label for="quoteService">Project / Problem *</label>
+      <select id="quoteService" name="service" aria-label="Project or Problem"><option value="Foundation Repair &amp; Leveling" selected>Foundation Repair &amp; Leveling</option><option value="Crawlspace Encapsulation &amp; Vapor Barrier">Crawlspace Encapsulation &amp; Vapor Barrier</option><option value="French Drain &amp; Yard Waterproofing">French Drain &amp; Yard Waterproofing</option><option value="Sump Pump &amp; Standing Water Drainage">Sump Pump &amp; Standing Water Drainage</option><option value="Home Inspection / Escrow Repair Quote">Home Inspection / Escrow Repair Quote</option></select>
     </div>
     <div>
-      <label>Brief Notes (Optional)</label>
-      <textarea name="notes" rows="2" placeholder="Sticking doors, slab cracks, wet crawlspace, or drainage runoff..."></textarea>
+      <label for="quoteNotes">Brief Notes (Optional)</label>
+      <textarea id="quoteNotes" name="notes" rows="2" placeholder="Sticking doors, slab cracks, wet crawlspace, or drainage runoff..."></textarea>
     </div>
     <button type="submit" class="btn action" style="padding: 0.78rem 1rem; font-size: 0.98rem;">Request Estimate</button>
     <p style="font-size: 0.78rem; color: var(--muted); margin: 0;">Using this directory is free. Ask each contractor upfront whether your visit qualifies for a no-charge repair estimate or carries a diagnostic or escrow inspection fee.</p>
