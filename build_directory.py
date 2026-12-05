@@ -452,7 +452,18 @@ a:hover { text-decoration: underline; }
   background: #ffffff;
   margin: 0.85rem 0 0.5rem;
 }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 .info-table { width: 100%; border-collapse: collapse; margin: 0; font-size: 0.94rem; }
+.info-table caption {
+  caption-side: top;
+  text-align: left;
+  padding: 0.65rem 0.9rem;
+  background: var(--surface);
+  color: var(--heading);
+  font-weight: 700;
+  font-size: 0.9rem;
+  border-bottom: 1px solid var(--border);
+}
 .info-table thead th {
   background: var(--accent);
   color: #ffffff;
@@ -473,7 +484,8 @@ a:hover { text-decoration: underline; }
 }
 .info-table tbody tr:nth-child(even) { background: #f8fafc; }
 .info-table tbody tr:last-child th, .info-table tbody tr:last-child td { border-bottom: 0; }
-.info-table tbody th { width: 32%; color: var(--muted); font-weight: 700; font-size: 0.92rem; }
+.info-table tbody th { color: var(--heading); font-weight: 700; font-size: 0.93rem; }
+.info-table.kv-table tbody th { width: 32%; color: var(--muted); font-weight: 700; font-size: 0.92rem; }
 .direct-answer {
   background: #f8fafc;
   border-left: 4px solid var(--action);
@@ -875,6 +887,77 @@ def render_card(c: dict) -> str:
 """
 
 
+def enhance_ai_tables(html_str: str, fallback_title: str) -> str:
+    """Ensure every rendered HTML table has caption, thead scope=col, tbody scope=row, and accessible scroll region."""
+    default_cap = fallback_title.split("|")[0].strip()
+
+    def _upgrade_table(m: re.Match) -> str:
+        tbl = m.group(0)
+        before = html_str[: m.start()]
+
+        # 1. Determine caption text (prefer existing caption, else nearest preceding h2/h3)
+        cap_m = re.search(r"<caption[^>]*>(.*?)</caption>", tbl, re.S | re.I)
+        if cap_m:
+            cap_text = html.unescape(re.sub(r"<[^>]+>", "", cap_m.group(1))).strip()
+        else:
+            headings = re.findall(r"<h[23][^>]*>(.*?)</h[23]>", before, re.S | re.I)
+            if headings:
+                cap_text = html.unescape(re.sub(r"<[^>]+>", "", headings[-1])).strip()
+            else:
+                cap_text = default_cap
+            cap_text = re.sub(r"\s+", " ", cap_text)
+            tbl = re.sub(r"(<table\b[^>]*>)", rf"\1\n      <caption>{esc(cap_text)}</caption>", tbl, count=1, flags=re.I)
+
+        # 2. Add scope="col" to all <th> inside <thead>
+        def _fix_thead(tm: re.Match) -> str:
+            return re.sub(r"<th\b(?![^>]*\bscope=)([^>]*)>", r'<th scope="col"\1>', tm.group(0), flags=re.I)
+
+        tbl = re.sub(r"<thead\b.*?</thead>", _fix_thead, tbl, flags=re.S | re.I)
+
+        # 3. Promote first cell of every <tr> inside <tbody> to <th scope="row">
+        def _fix_tbody(bm: re.Match) -> str:
+            tb = bm.group(0)
+
+            def _fix_row(rm: re.Match) -> str:
+                tr_open = rm.group(1)
+                first_cell = rm.group(2)
+                if re.match(r"<th\b", first_cell, re.I):
+                    if "scope=" not in first_cell.lower():
+                        first_cell = re.sub(r"^<th\b", '<th scope="row"', first_cell, count=1, flags=re.I)
+                    return tr_open + first_cell
+                inner = re.sub(r"^<td\b[^>]*>(.*)</td>$", r"\1", first_cell, flags=re.S | re.I).strip()
+                strong_m = re.match(r"^<strong>(.*)</strong>$", inner, re.S | re.I)
+                if strong_m:
+                    inner = strong_m.group(1).strip()
+                return f'{tr_open}<th scope="row">{inner}</th>'
+
+            return re.sub(
+                r"(<tr\b[^>]*>\s*)(<(?:th|td)\b[^>]*>.*?</(?:th|td)>)",
+                _fix_row,
+                tb,
+                flags=re.S | re.I,
+            )
+
+        tbl = re.sub(r"<tbody\b.*?</tbody>", _fix_tbody, tbl, flags=re.S | re.I)
+        return tbl
+
+    out = re.sub(r"<table\b.*?</table>", _upgrade_table, html_str, flags=re.S | re.I)
+
+    # 4. Ensure every .table-wrap declares an accessible region + label matching its table caption
+    def _fix_wrap(wm: re.Match) -> str:
+        open_div = wm.group(1)
+        inner = wm.group(2)
+        if 'role="region"' in open_div:
+            return wm.group(0)
+        cm = re.search(r"<caption[^>]*>(.*?)</caption>", inner, re.S | re.I)
+        lbl = html.unescape(re.sub(r"<[^>]+>", "", cm.group(1))).strip() if cm else default_cap
+        open_div = open_div[:-1] + f' role="region" aria-label="{esc(lbl)}" tabindex="0">'
+        return open_div + inner
+
+    out = re.sub(r'(<div\s+class="table-wrap"[^>]*>)(\s*<table\b.*?</table>)', _fix_wrap, out, flags=re.S | re.I)
+    return out
+
+
 def page_shell(
     title: str,
     desc: str,
@@ -969,12 +1052,20 @@ def page_shell(
     if schema_obj:
         schema_tag = f'<script type="application/ld+json">{json.dumps(schema_obj, ensure_ascii=False)}</script>'
     icbm_pos = geo_pos.replace(";", ", ")
+    body_html = enhance_ai_tables(body_html, title)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="theme-color" content="#0b2545" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
   <title>{esc(title)}</title>
   <meta name="description" content="{esc(desc)}" />
   {canonical_tag(canon_path)}
@@ -1729,16 +1820,24 @@ def build_company_page(c: dict, cities_dict: dict, all_cities: list) -> str:
     <div>
       <div class="panel">
         <h2 style="margin-top:0;">Business Profile Details</h2>
-        <table class="info-table">
-          <tr><th>Company Name</th><td>{esc(c["name"])}</td></tr>
-          <tr><th>City / County</th><td>{esc(c["city"])}, CA ({esc(c["county"])})</td></tr>
-          <tr><th>Listed Address</th><td>{esc(c.get("address", ""))}</td></tr>
-          <tr><th>Phone</th><td>{f'<a href="tel:{tel}">{esc(c["phone"])}</a>' if c.get("phone") else "Not listed"}</td></tr>
-          <tr><th>Website</th><td>{website_cell}</td></tr>
-          <tr><th>Google Maps</th><td>{maps_cell}</td></tr>
-          <tr><th>Google Rating</th><td>{esc(rating_row)}</td></tr>
-          <tr><th>Profile Status</th><td>{"Verified Owner" if c.get("claimed") else "Unclaimed Public Record"}</td></tr>
+        <div class="table-wrap" role="region" aria-label="Business Profile Details for {esc(c['name'])}" tabindex="0">
+        <table class="info-table kv-table">
+          <caption>Verified Public Business Profile: {esc(c["name"])} ({esc(c["city"])}, CA)</caption>
+          <thead class="sr-only">
+            <tr><th scope="col">Business Attribute</th><th scope="col">Verified Directory Record</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Company Name</th><td>{esc(c["name"])}</td></tr>
+            <tr><th scope="row">City / County</th><td>{esc(c["city"])}, CA ({esc(c["county"])})</td></tr>
+            <tr><th scope="row">Listed Address</th><td>{esc(c.get("address", ""))}</td></tr>
+            <tr><th scope="row">Phone</th><td>{f'<a href="tel:{tel}">{esc(c["phone"])}</a>' if c.get("phone") else "Not listed"}</td></tr>
+            <tr><th scope="row">Website</th><td>{website_cell}</td></tr>
+            <tr><th scope="row">Google Maps</th><td>{maps_cell}</td></tr>
+            <tr><th scope="row">Google Rating</th><td>{esc(rating_row)}</td></tr>
+            <tr><th scope="row">Profile Status</th><td>{"Verified Owner" if c.get("claimed") else "Unclaimed Public Record"}</td></tr>
+          </tbody>
         </table>
+        </div>
         <h3>Listed Capabilities</h3>
         <div class="chips" style="margin-bottom:1rem;">{chips}</div>
         <p style="font-size: 0.85rem; color: var(--muted); margin-bottom:0;">

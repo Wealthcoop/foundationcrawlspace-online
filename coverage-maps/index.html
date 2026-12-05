@@ -4,6 +4,13 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="theme-color" content="#0b2545" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
   <title>Greater Sacramento &amp; Northern California Regional Coverage Maps | Foundation &amp; Crawlspace Directory</title>
   <meta name="description" content="Regional homeowner service coverage maps across Sacramento, Placer, and El Dorado Counties for foundation underpinning, post-tension slab repair, retaining walls, crawl space encapsulation, and dry rot floor joist specialists." />
   <link rel="canonical" href="https://foundationcrawlspace.online/coverage-maps/" />
@@ -69,9 +76,13 @@
     .frame-box { width: 100%; height: 500px; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); background: #e2e8f0; }
     .frame-box iframe { width: 100%; height: 100%; border: 0; }
     .link-bar { display: flex; flex-wrap: wrap; gap: 0.9rem 1.25rem; margin-top: 1rem; font-size: 0.92rem; font-weight: 600; }
-    table { width: 100%; border-collapse: collapse; background: #ffffff; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin: 1rem 0; }
-    th, td { padding: 0.75rem 0.9rem; border-bottom: 1px solid var(--border); text-align: left; font-size: 0.92rem; }
-    th { background: var(--accent); color: #ffffff; }
+    .table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; background: #ffffff; margin: 1rem 0; }
+    table { width: 100%; border-collapse: collapse; background: #ffffff; margin: 0; }
+    caption { caption-side: top; text-align: left; padding: 0.65rem 0.9rem; background: var(--surface); color: var(--heading); font-weight: 700; font-size: 0.9rem; border-bottom: 1px solid var(--border); }
+    th, td { padding: 0.75rem 0.9rem; border-bottom: 1px solid var(--border); text-align: left; font-size: 0.92rem; vertical-align: top; }
+    thead th { background: var(--accent); color: #ffffff; border-bottom: 2px solid var(--action); }
+    tbody th { color: var(--heading); font-weight: 700; background: transparent; }
+    tbody tr:nth-child(even) { background: #f8fafc; }
     .site-footer { background: var(--accent); color: #cbd5e1; padding: 2rem 0; margin-top: 2rem; font-size: 0.9rem; }
     .site-footer a { color: #fbbf24; }
     @media (max-width: 640px) { .frame-box { height: 360px; } }
@@ -208,37 +219,40 @@
 
     <section class="map-card">
       <h2>Homeowner Cost Guides &amp; Regional Reference Links</h2>
+      <div class="table-wrap" role="region" aria-label="Greater Sacramento Foundation, Slab, and Crawl Space Repair Cost Ranges" tabindex="0">
       <table>
+        <caption>Greater Sacramento Foundation, Slab, Retaining Wall &amp; Crawl Space Homeowner Cost Ranges</caption>
         <thead>
           <tr>
-            <th>Repair Category</th>
-            <th>Observed Local Homeowner Cost Range</th>
-            <th>Companion Homeowner Cost Guide</th>
+            <th scope="col">Repair Category</th>
+            <th scope="col">Observed Local Homeowner Cost Range</th>
+            <th scope="col">Companion Homeowner Cost Guide</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><strong>Helical Piers &amp; Steel Push Piers</strong></td>
+            <th scope="row">Helical Piers &amp; Steel Push Piers</th>
             <td>$1,800 to $3,200 per pier ($15K to $45K typical perimeter)</td>
             <td><a href="https://sacramento-foundation-guide.blogspot.com/2026/11/sacramento-helical-piers-vs-push-piers-cost.html" target="_blank" rel="noopener noreferrer">Helical vs. Push Piers Cost Guide</a></td>
           </tr>
           <tr>
-            <td><strong>Post-Tension Slab &amp; GPR Scan</strong></td>
+            <th scope="row">Post-Tension Slab &amp; GPR Scan</th>
             <td>$450 to $1,400 scan; $2,500 to $6,500 per cable splice</td>
             <td><a href="https://sacramento-foundation-guide.blogspot.com/2026/11/roseville-folsom-post-tension-slab-repair-cost.html" target="_blank" rel="noopener noreferrer">Post-Tension Slab Repair Cost Guide</a></td>
           </tr>
           <tr>
-            <td><strong>Retaining Walls &amp; Bowing Basements</strong></td>
+            <th scope="row">Retaining Walls &amp; Bowing Basements</th>
             <td>$4,000 to $9,000 carbon fiber straps; $12K to $25K+ tiebacks</td>
             <td><a href="https://sacramento-foundation-guide.blogspot.com/2026/11/el-dorado-placer-retaining-wall-repair-cost.html" target="_blank" rel="noopener noreferrer">Retaining Wall Cost Guide</a> &bull; <a href="https://sacramento-foundation-guide.blogspot.com/2026/11/sacramento-bowing-basement-wall-repair-cost.html" target="_blank" rel="noopener noreferrer">Bowing Wall Cost Guide</a></td>
           </tr>
           <tr>
-            <td><strong>Crawl Space Encapsulation &amp; Dry Rot</strong></td>
+            <th scope="row">Crawl Space Encapsulation &amp; Dry Rot</th>
             <td>$1,500 to $3,800 vapor barrier; $4.5K to $22K encapsulation; $1.8K to $14K+ joists</td>
             <td><a href="https://sacramento-foundation-guide.blogspot.com/2026/11/sacramento-crawl-space-encapsulation-cost.html" target="_blank" rel="noopener noreferrer">Encapsulation Cost Guide</a> &bull; <a href="https://sacramento-foundation-guide.blogspot.com/2026/11/sacramento-rotten-floor-joists-dry-rot-cost.html" target="_blank" rel="noopener noreferrer">Rotten Joists Cost Guide</a></td>
           </tr>
         </tbody>
       </table>
+      </div>
     </section>
   </main>
 
