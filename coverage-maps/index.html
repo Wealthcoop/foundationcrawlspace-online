@@ -85,6 +85,17 @@
     tbody tr:nth-child(even) { background: #f8fafc; }
     .site-footer { background: var(--accent); color: #cbd5e1; padding: 2rem 0; margin-top: 2rem; font-size: 0.9rem; }
     .site-footer a { color: #fbbf24; }
+    .content-section { margin-top: 2rem; }
+    .direct-answer { font-weight: 500; color: var(--heading); margin: 0 0 1rem; }
+    .faq-grid { display: grid; gap: 1rem; margin-top: 1rem; }
+    .faq-item { background: #ffffff; border: 1px solid var(--border); border-radius: 8px; padding: 1.1rem 1.25rem; }
+    .faq-item h3 { font-size: 1.04rem; margin: 0 0 0.4rem; }
+    .faq-item p { margin: 0; font-size: 0.95rem; }
+    .checklist { margin: 0.75rem 0 0; padding-left: 1.3rem; }
+    .checklist li { margin-bottom: 0.45rem; }
+    .takeaways { background: #ffffff; border-left: 4px solid var(--action); border-radius: 0 8px 8px 0; padding: 1rem 1.25rem; margin-top: 1.75rem; border-top: 1px solid var(--border); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .takeaways ul { margin: 0.4rem 0 0; padding-left: 1.25rem; }
+    .takeaways li { margin-bottom: 0.35rem; font-size: 0.94rem; }
     @media (max-width: 640px) { .frame-box { height: 360px; } }
   </style>
 
@@ -133,11 +144,66 @@
         "publisher": { "@id": "https://foundationcrawlspace.online/#organization" },
         "breadcrumb": { "@id": "https://foundationcrawlspace.online/coverage-maps/#breadcrumb" },
         "datePublished": "2026-11-28",
-        "dateModified": "2026-12-04",
+        "dateModified": "2026-12-05",
+        "primaryImageOfPage": { "@id": "https://foundationcrawlspace.online/coverage-maps/#image" },
         "speakable": {
           "@type": "SpeakableSpecification",
-          "cssSelector": ["h1", ".lede-summary"]
+          "cssSelector": ["h1", ".lede-summary", ".direct-answer", ".faq-answer"]
         }
+      },
+      {
+        "@type": "ImageObject",
+        "@id": "https://foundationcrawlspace.online/coverage-maps/#image",
+        "url": "https://foundationcrawlspace.online/assets/greater-sacramento-contractor-coverage-tiers.jpg",
+        "contentUrl": "https://foundationcrawlspace.online/assets/greater-sacramento-contractor-coverage-tiers.jpg",
+        "caption": "Greater Sacramento, Placer, and El Dorado County foundation and drainage contractor coverage breakdown chart",
+        "width": 1200,
+        "height": 700,
+        "representativeOfPage": true,
+        "license": "https://foundationcrawlspace.online/privacy-policy/",
+        "acquireLicensePage": "https://foundationcrawlspace.online/contact/",
+        "copyrightNotice": "© Foundation & Crawlspace Directory",
+        "creditText": "Foundation & Crawlspace Directory",
+        "creator": { "@type": "Person", "name": "Molly Perkins" },
+        "copyrightHolder": { "@id": "https://foundationcrawlspace.online/#organization" }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://foundationcrawlspace.online/coverage-maps/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Which counties do these foundation repair coverage maps cover?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The three maps cover 11 core cities and nearby zip codes across Sacramento County, Placer County, and El Dorado County, extending roughly 5 to 30 miles from downtown Sacramento and the Highway 50 / I-80 corridors."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do foundation problems differ between Sacramento and the Sierra foothills?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Valley cities like Sacramento and Elk Grove sit on alluvial silt and expansive adobe clay that swell in winter and shrink in summer. Foothill towns like Granite Bay, Folsom, Auburn, and Placerville deal more with hillside runoff, decomposed granite, and fractured bedrock."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need a permit for foundation repair in Sacramento, Placer, or El Dorado County?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes for structural work. Steel push piers, helical piers, retaining walls over 4 feet tall, and post-tension cable repairs require a city or county building permit and stamped engineering plans, while simple vapor barriers and shallow yard drains usually do not."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I check if a foundation contractor license is active in California?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Look up the contractor's CSLB number on cslb.ca.gov before signing a contract. Structural foundation jobs require an active California contractor license (commonly Class B General Building or C-8 Concrete) plus a mandatory $25,000 contractor bond and workers' compensation coverage if they have a crew."
+            }
+          }
+        ]
       },
       {
         "@type": "ItemList",
@@ -177,6 +243,16 @@
   </section>
 
   <main class="wrap">
+    <section class="takeaways" aria-label="Key Takeaways">
+      <h2 style="font-size:1.1rem;margin:0 0 0.25rem;">Quick Map Guide: Key Takeaways</h2>
+      <ul>
+        <li><strong>3 counties, 11 core cities:</strong> Covers Sacramento, Placer, and El Dorado counties within 5 to 30 miles of the I-80 and Highway 50 corridors.</li>
+        <li><strong>Pick by repair type, not just zip code:</strong> Pier crews, post-tension slab crews, and crawl space encapsulation crews carry different gear and travel radii.</li>
+        <li><strong>Soil shifts drive repair methods:</strong> Valley clay swells and cracks slabs; foothill slopes push sideways on retaining walls and crawl space stem walls.</li>
+        <li><strong>Verify license before booking:</strong> Any California job over $1,000 in labor and materials requires an active CSLB license backed by a $25,000 bond.</li>
+      </ul>
+    </section>
+
     <div class="maps-stack">
       <article class="map-card">
         <div class="map-head">
@@ -279,6 +355,94 @@
       </table>
       </div>
     </section>
+
+    <section class="map-card content-section">
+      <h2>How Soil Conditions Differ Across the Three Mapped Counties</h2>
+      <p class="direct-answer">
+        Soil type decides which crew and repair hardware belong under your home: Sacramento valley clay causes vertical settling and heave, while Placer and El Dorado slopes push water and lateral soil pressure against walls.
+      </p>
+      <p>
+        Homeowners often get two completely different bids because one contractor only installs deep piers and another focuses on drainage or crawl space work. Matching your zip code to the right soil zone helps you compare apples-to-apples estimates and avoid paying for the wrong fix.
+      </p>
+      <div class="table-wrap" role="region" aria-label="Tri-County Soil Conditions, Common Issues, and Permit Offices" tabindex="0">
+        <table>
+          <caption>Tri-County Soil Zones, Typical Foundation Repairs &amp; Local Permit Offices</caption>
+          <thead>
+            <tr>
+              <th scope="col">County &amp; Key Cities</th>
+              <th scope="col">Dominant Soil &amp; Water Factor</th>
+              <th scope="col">Most Common Repairs</th>
+              <th scope="col">Directory &amp; Permit Portal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Sacramento County<br /><small style="font-weight:400;color:var(--muted);">Sacramento, Elk Grove, Folsom, Citrus Heights</small></th>
+              <td>Expansive adobe clay, river silt, and high winter water tables near the American and Sacramento rivers.</td>
+              <td>Steel push piers, helical piers, <a href="/services/foundation-crack-repair/">foundation crack repair</a>, raised-floor dry rot joists, and sump pumps.</td>
+              <td><a href="/directory/california/sacramento-county/">County Directory</a> &bull; <a href="https://building.saccounty.gov/" target="_blank" rel="noopener noreferrer">SacCounty Building</a></td>
+            </tr>
+            <tr>
+              <th scope="row">Placer County<br /><small style="font-weight:400;color:var(--muted);">Roseville, Rocklin, Granite Bay, Lincoln, Auburn</small></th>
+              <td>Clay hardpan in valley flats; shallow decomposed granite and bedrock transition from Rocklin to Auburn.</td>
+              <td>Post-tension slab scanning and cable splicing, perimeter French drains, slab lifting, and crawl space liners.</td>
+              <td><a href="/directory/california/placer-county/">County Directory</a> &bull; <a href="/directory/california/granite-bay/">Granite Bay</a> &bull; <a href="https://www.placer.ca.gov/2491/Building-Services" target="_blank" rel="noopener noreferrer">Placer Building</a></td>
+            </tr>
+            <tr>
+              <th scope="row">El Dorado County<br /><small style="font-weight:400;color:var(--muted);">El Dorado Hills, Placerville</small></th>
+              <td>Steep clay-loam hillsides, fractured rock, and seasonal runoff loading uphill stem walls and retaining walls.</td>
+              <td>Retaining wall tiebacks, carbon fiber wall straps, deep hillside French drains, and full crawl space encapsulation.</td>
+              <td><a href="/directory/california/el-dorado-county/">County Directory</a> &bull; <a href="https://www.edcgov.us/Government/building" target="_blank" rel="noopener noreferrer">El Dorado Building</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.88rem;color:var(--muted);margin:0.5rem 0 0;">
+        State hazard and water references: <a href="https://www.conservation.ca.gov/cgs" target="_blank" rel="noopener noreferrer">California Geological Survey</a>, <a href="https://water.ca.gov/" target="_blank" rel="noopener noreferrer">CA Dept. of Water Resources</a>, and <a href="https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/CheckLicense.aspx" target="_blank" rel="noopener noreferrer">CSLB License Check</a>.
+      </p>
+    </section>
+
+    <section class="map-card content-section">
+      <h2>Greater Sacramento, Placer &amp; El Dorado Contractor Coverage Chart</h2>
+      <p class="direct-answer">
+        Metro zip codes inside Sacramento, Roseville, and Folsom have the fastest scheduling for underpinning and slab crews, while foothill towns above Highway 50 and I-80 often add 5 to 15 miles of crew travel.
+      </p>
+      <figure style="margin:0;padding:0.75rem;border:1px solid var(--border);border-radius:8px;background:#fff;">
+        <img src="/assets/greater-sacramento-contractor-coverage-tiers.jpg" alt="Greater Sacramento, Placer, and El Dorado County foundation and drainage contractor coverage breakdown chart" width="1200" height="700" loading="lazy" style="width:100%;height:auto;display:block;border-radius:6px;" />
+        <figcaption style="font-size:0.84rem;color:var(--muted);margin-top:0.6rem;">
+          Chart: Listed foundation underpinning, crawl space vapor barrier, and French drain contractor density across Sacramento, Placer, and El Dorado county corridors. Browse <a href="/directory/california/auburn/">Auburn</a>, <a href="/directory/california/lincoln/">Lincoln</a>, <a href="/directory/california/citrus-heights/">Citrus Heights</a>, <a href="/directory/california/el-dorado-hills/">El Dorado Hills</a>, and <a href="/directory/california/placerville/">Placerville</a> or download the <a href="/assets/california-foundation-crawlspace-drainage-benchmarks-2026.pdf" target="_blank" rel="noopener">2026 California Foundation Benchmark PDF</a>.
+        </figcaption>
+      </figure>
+
+      <h3 style="margin-top:1.4rem;">How to Use These Maps Before Calling for Bids</h3>
+      <ol class="checklist">
+        <li><strong>Check which map fits your symptom:</strong> Sticking doors and diagonal drywall cracks belong on Map 1; cracked newer slabs or leaning yard walls belong on Map 2; musty floors, standing water, or soft subfloors belong on Map 3.</li>
+        <li><strong>Open the city or county directory below your map:</strong> Pick 2 to 3 listed contractors that actually travel to your corridor so you get real written quotes instead of a travel-fee surprise.</li>
+        <li><strong>Confirm licensing and permit scope up front:</strong> Ask whether the contractor pulls the local building permit, provides a laser elevation reading, and includes structural engineering when piers or tiebacks are recommended.</li>
+      </ol>
+    </section>
+
+    <section class="map-card content-section">
+      <h2>Common Questions About These Coverage Maps</h2>
+      <div class="faq-grid">
+        <div class="faq-item">
+          <h3>Which counties do these foundation repair coverage maps cover?</h3>
+          <p class="faq-answer">The three maps cover 11 core cities and nearby zip codes across Sacramento County, Placer County, and El Dorado County, extending roughly 5 to 30 miles from downtown Sacramento and the Highway 50 / I-80 corridors.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Why do foundation problems differ between Sacramento and the Sierra foothills?</h3>
+          <p class="faq-answer">Valley cities like Sacramento and Elk Grove sit on alluvial silt and expansive adobe clay that swell in winter and shrink in summer. Foothill towns like Granite Bay, Folsom, Auburn, and Placerville deal more with hillside runoff, decomposed granite, and fractured bedrock.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Do I need a permit for foundation repair in Sacramento, Placer, or El Dorado County?</h3>
+          <p class="faq-answer">Yes for structural work. Steel push piers, helical piers, retaining walls over 4 feet tall, and post-tension cable repairs require a city or county building permit and stamped engineering plans, while simple vapor barriers and shallow yard drains usually do not.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How do I check if a foundation contractor license is active in California?</h3>
+          <p class="faq-answer">Look up the contractor's CSLB number on cslb.ca.gov before signing a contract. Structural foundation jobs require an active California contractor license (commonly Class B General Building or C-8 Concrete) plus a mandatory $25,000 contractor bond and workers' compensation coverage if they have a crew.</p>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -288,9 +452,11 @@
       </div>
       <div style="display:flex;gap:1rem;flex-wrap:wrap;">
         <a href="/directory/">Directory</a>
-        <a href="/directory/california/rocklin/">Rocklin</a>
-        <a href="/directory/california/roseville/">Roseville</a>
-        <a href="/directory/california/sacramento/">Sacramento</a>
+        <a href="/directory/california/sacramento-county/">Sacramento County</a>
+        <a href="/directory/california/placer-county/">Placer County</a>
+        <a href="/directory/california/el-dorado-county/">El Dorado County</a>
+        <a href="/directory/california/granite-bay/">Granite Bay</a>
+        <a href="/services/foundation-crack-repair/">Crack Repair</a>
         <a href="/quote/">Free Quote</a>
         <a href="/about/">About</a>
         <a href="/privacy-policy/">Privacy</a>
