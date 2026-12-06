@@ -780,6 +780,12 @@ def render_footer(cities: list) -> str:
           <li><a href="/about/">About This Directory</a></li>
           <li><a href="/privacy-policy/">Privacy Policy</a></li>
         </ul>
+        <h4 style="margin-top:1.1rem;">Service Counties</h4>
+        <ul>
+          <li><a href="/directory/california/sacramento-county/">Sacramento County</a></li>
+          <li><a href="/directory/california/placer-county/">Placer County</a></li>
+          <li><a href="/directory/california/el-dorado-county/">El Dorado County</a></li>
+        </ul>
       </div>
       <div>
         <h4>For Contractors</h4>
@@ -898,7 +904,7 @@ def render_card(c: dict) -> str:
     tel = clean_tel(c.get("phone", ""))
     phone_html = f'<a class="phone-link" href="tel:{tel}">{esc(c["phone"])}</a>' if c.get("phone") else f'<a class="phone-link" href="tel:{TRACKING_TEL}">{TRACKING_PHONE}</a>'
     status_badge = '<span class="badge gold">Verified</span>' if c.get("claimed") else '<span class="badge">Unclaimed</span>'
-    claim_btn = "" if c.get("claimed") else f'<a class="btn subtle" href="/claim/?company={urllib.parse.quote(c["name"])}&city={urllib.parse.quote(c["city"])}">Claim</a>'
+    claim_btn = "" if c.get("claimed") else f'<a class="btn subtle" rel="nofollow" href="/claim/?company={urllib.parse.quote(c["name"])}&city={urllib.parse.quote(c["city"])}">Claim</a>'
     return f"""
 <article class="biz-card">
   <div class="biz-top">
@@ -1138,34 +1144,54 @@ def page_shell(
 
     schema_obj = {"@context": "https://schema.org", "@graph": graph}
 
+    place_clean = (geo_place or "Sacramento, CA").strip()
+    is_sac_default = place_clean.lower() in {
+        "sacramento, ca",
+        "sacramento",
+        "greater sacramento, ca",
+        "california",
+    }
+    if is_sac_default:
+        bench_caption = "Sacramento and regional California foundation repair cost, crawlspace encapsulation pricing, and CSLB licensing benchmark chart"
+        coverage_caption = "Greater Sacramento, Placer, and El Dorado County foundation and drainage contractor coverage breakdown chart"
+        methods_caption = "2026 cost comparison by repair method across Greater Sacramento, Placer, and El Dorado counties"
+    else:
+        bench_caption = f"{place_clean} and regional California foundation repair cost, crawlspace encapsulation pricing, and CSLB licensing benchmark chart"
+        coverage_caption = f"{place_clean} and tri-county foundation and drainage contractor coverage breakdown chart"
+        methods_caption = f"{place_clean} and regional California 2026 cost comparison by foundation repair method"
+        body_html = body_html.replace(
+            'alt="Sacramento foundation repair cost, crawlspace encapsulation pricing, and CSLB licensing benchmark chart"',
+            f'alt="{esc(bench_caption)}"',
+        )
+        body_html = body_html.replace(
+            "Chart: 2026 Greater Sacramento residential foundation repair,",
+            f"Chart: 2026 {esc(place_clean)} and regional residential foundation repair,",
+        )
+
     CHART_IMAGE_SPECS = [
-        (
-            "sacramento-foundation-repair-cost-cslb-benchmarks.jpg",
-            "Sacramento foundation repair cost, crawlspace encapsulation pricing, and CSLB licensing benchmark chart",
-        ),
-        (
-            "greater-sacramento-contractor-coverage-tiers.jpg",
-            "Greater Sacramento, Placer, and El Dorado County foundation and drainage contractor coverage breakdown chart",
-        ),
-        (
-            "sacramento-repair-methods-cost-comparison-2026.jpg",
-            "2026 cost comparison by repair method across Greater Sacramento, Placer, and El Dorado counties",
-        ),
+        ("sacramento-foundation-repair-cost-cslb-benchmarks.jpg", bench_caption),
+        ("greater-sacramento-contractor-coverage-tiers.jpg", coverage_caption),
+        ("sacramento-repair-methods-cost-comparison-2026.jpg", methods_caption),
     ]
     image_nodes = []
     for fname, caption in CHART_IMAGE_SPECS:
         if fname in body_html:
             img_url = f"{DOMAIN}/assets/{fname}"
+            img_id = f"{page_url}#image" if not image_nodes else f"{page_url}#image-{len(image_nodes) + 1}"
             image_nodes.append(
                 {
                     "@type": "ImageObject",
-                    "@id": f"{img_url}#image",
+                    "@id": img_id,
                     "url": img_url,
                     "contentUrl": img_url,
                     "caption": caption,
                     "width": 1200,
                     "height": 700,
                     "representativeOfPage": True,
+                    "license": f"{DOMAIN}/privacy-policy/",
+                    "acquireLicensePage": f"{DOMAIN}/contact/",
+                    "copyrightNotice": f"© {SITE_NAME}",
+                    "creditText": SITE_NAME,
                     "creator": {"@type": "Person", "name": "Molly Perkins"},
                     "copyrightHolder": {"@id": org_id},
                 }
@@ -1528,7 +1554,7 @@ def build_directory_index(contractors: list, all_cities: list) -> str:
         '<div class="chips">' + chips + '</div>' +
         '<div class="biz-foot">' + phoneHtml +
         '<div style="display:flex;gap:0.4rem;">' +
-        '<a class="btn subtle" href="/claim/?company=' + encodeURIComponent(c.name) + '&city=' + encodeURIComponent(c.city) + '">Claim</a>' +
+        '<a class="btn subtle" rel="nofollow" href="/claim/?company=' + encodeURIComponent(c.name) + '&city=' + encodeURIComponent(c.city) + '">Claim</a>' +
         '<a class="btn primary" href="' + c.url + '">View Profile</a></div></div></article>';
     }}).join('');
   }}
@@ -1998,7 +2024,7 @@ def build_company_page(c: dict, cities_dict: dict, all_cities: list) -> str:
   <p style="font-size: 0.9rem; margin: 0 0 0.9rem;">
     Claim this free listing to verify your California CSLB license number, update your direct phone, and receive priority homeowner quote alerts in {esc(c["city"])}.
   </p>
-  <a class="btn action" style="display:block;" href="/claim/?company={urllib.parse.quote(c['name'])}&city={urllib.parse.quote(c['city'])}">Claim This Profile Free</a>
+  <a class="btn action" rel="nofollow" style="display:block;" href="/claim/?company={urllib.parse.quote(c['name'])}&city={urllib.parse.quote(c['city'])}">Claim This Profile Free</a>
 </div>
 """
 
